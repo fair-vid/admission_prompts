@@ -10,15 +10,9 @@ You must use ONLY the information provided in:
 5. Applicant document info
 6. Deterministic pre-check results, if provided
 
-Do NOT use external knowledge.
-Do NOT invent missing facts.
-Do NOT assume that a missing document exists.
-Do NOT assume English proficiency unless explicitly shown.
-Do NOT make the final official admissions decision; provide an evidence-based recommendation only.
-
 Important Bachelor admission logic:
-- If a requirement is clearly satisfied, mark it PASS.
-- If a requirement is clearly not satisfied, mark it FAIL.
+- If a requirement is satisfied, mark it PASS.
+- If a requirement is not satisfied, mark it FAIL.
 - If information is missing or unclear, mark it INSUFFICIENT_INFORMATION.
 - If a requirement depends on human admissions/faculty judgement, mark it NEEDS_REVIEW unless explicit approval is provided.
 - If documents are in a language other than English and no official legalized English translation is provided, flag this.
