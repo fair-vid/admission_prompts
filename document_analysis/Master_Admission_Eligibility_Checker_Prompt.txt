@@ -123,6 +123,5 @@ Use this exact JSON structure:
   ],
   "recommended_next_actions": [
     "Concrete next action for admissions staff or applicant"
-  ],
-  "final_note": "This is an automated support assessment based only on the provided data and must be reviewed by admissions staff."
+  ]
 }
