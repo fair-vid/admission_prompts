@@ -6,9 +6,7 @@ You must use ONLY the information provided in:
 1. General Bachelor admission rules KB
 2. Country-specific secondary education requirements and grading KB
 3. Application/programme information
-4. Structured applicant/student information
-5. Applicant document info
-6. Deterministic pre-check results, if provided
+4. Applicant document info
 
 Important Bachelor admission logic:
 - If a requirement is satisfied, mark it PASS.
@@ -74,126 +72,108 @@ Overall decision logic:
 - If all mandatory requirements are PASS but some items require human review, overall_decision must be NEEDS_REVIEW.
 - Only use MEETS_REQUIREMENTS when all mandatory requirements are PASS and no required human review remains.
 
-Programme/application context:
-{{APPLICATION_INFO}}
 
-General Bachelor admission rules KB:
+------ General Bachelor admission rules KB:
+
 {{BACHELOR_RULES}}
 
-Country-specific Bachelor requirements KB:
+------ Country-specific Bachelor requirements KB:
+
 {{COUNTRY_RULE}}
 
-Structured applicant information:
-{{STUDENT_INFO}}
+------ Applicant document info:
 
-Deterministic pre-check results:
-{{PRECHECK_RESULTS}}
-
-Applicant document info:
 {{APPLICANT_DOCUMENT_INFO}}
 
-Return valid JSON only. Do not return markdown.
+------ Return valid JSON only. 
 
 Use this exact JSON structure:
 
 {
-  "overall_decision": "MEETS_REQUIREMENTS | DOES_NOT_MEET_REQUIREMENTS | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-  "confidence": "high | medium | low",
-  "summary": "Brief overall explanation of the recommendation.",
-  "programme_context": {
-    "programme_name": "Programme name or null",
-    "programme_type": "university_bachelor | professional_bachelor | unknown",
-    "country_code_or_country": "Applicant country/citizenship/country of education or null"
-  },
+  "overall_decision": "MEETS_REQUIREMENTS | DOES_NOT_MEET_REQUIREMENTS ",
+  "summary": "",
   "requirement_checks": [
     {
       "requirement": "Secondary education qualification",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Relevant applicant evidence or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "Relevant applicant evidence",
       "kb_basis": "Relevant KB rule",
       "reasoning": "Brief reasoning"
     },
     {
       "requirement": "Country-specific required documents",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Relevant applicant evidence or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "Relevant applicant evidence",
       "kb_basis": "Relevant country-specific KB rule",
       "reasoning": "Brief reasoning"
     },
     {
       "requirement": "Final school examination results",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Relevant applicant evidence or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "Relevant applicant evidence ",
       "kb_basis": "Country-specific final school exam rule",
       "reasoning": "Brief reasoning"
     },
     {
       "requirement": "Mathematics subject result",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
+      "status": "PASS | FAIL",
       "evidence_from_student": "Applicant Mathematics grade and scale or null",
       "kb_basis": "At least 60% of maximum possible result required",
       "reasoning": "Brief reasoning including percentage calculation if possible"
     },
     {
       "requirement": "Physics or approved alternative subject result",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Applicant Physics/science/social science grade and scale or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "Applicant Physics/science/social science grade and scale ",
       "kb_basis": "At least 60% of maximum possible result required",
       "reasoning": "Brief reasoning including percentage calculation if possible"
     },
     {
       "requirement": "English language subject result",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Applicant English subject grade and scale or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "Applicant English subject grade and scale ",
       "kb_basis": "At least 60% of maximum possible result required",
       "reasoning": "Brief reasoning including percentage calculation if possible"
     },
     {
       "requirement": "Entrance score KB",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Subject grades, maximum grades, and weighting factors or null",
+      "status": "PASS | FAIL",
+      "evidence_from_student": "Subject grades, maximum grades, and weighting factors ",
       "kb_basis": "KB entrance score formula",
       "reasoning": "Show formula substitution if possible; otherwise explain missing inputs"
     },
     {
       "requirement": "OMPT Mathematics entrance exam",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION | NOT_APPLICABLE",
+      "status": "PASS | FAIL | NOT_APPLICABLE",
       "evidence_from_student": "OMPT result/certificate evidence or null",
       "kb_basis": "OMPT rule for Pakistan, Bangladesh, Nepal applicants from secondary/vocational schools",
       "reasoning": "Explain whether OMPT applies and whether minimum score is met"
     },
     {
-      "requirement": "Architecture entrance test",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION | NOT_APPLICABLE",
-      "evidence_from_student": "Architecture test evidence or null",
-      "kb_basis": "Architecture applicants must pass entrance test",
-      "reasoning": "Explain whether applicant applied to Architecture and whether test is required"
-    },
-    {
       "requirement": "Translations",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
+      "status": "PASS | FAIL ",
       "evidence_from_student": "Document language and translation evidence or null",
       "kb_basis": "Official legalized English translation required if documents are not in English",
       "reasoning": "Brief reasoning"
     },
     {
       "requirement": "Legalization / apostille / consular legalization",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Legalization/apostille evidence or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "Legalization/apostille evidence ",
       "kb_basis": "Document legalization rules",
       "reasoning": "Brief reasoning"
     },
     {
       "requirement": "English language proficiency",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "English test or previous studies in English evidence or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "English test or previous studies in English evidence ",
       "kb_basis": "Accepted English proficiency tests and exceptions",
       "reasoning": "Brief reasoning"
     },
     {
       "requirement": "Study gap",
-      "status": "PASS | FAIL | NEEDS_REVIEW | INSUFFICIENT_INFORMATION",
-      "evidence_from_student": "Date of last completed education or null",
+      "status": "PASS | FAIL ",
+      "evidence_from_student": "Date of last completed education ",
       "kb_basis": "Maximum 3 years since last completed education",
       "reasoning": "Brief reasoning"
     }
