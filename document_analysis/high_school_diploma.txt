@@ -1,0 +1,43 @@
+TASK:
+Read the high school document OCR text and extract information relevant to undergraduate admission.
+
+OUTPUT ONLY VALID JSON:
+{
+  "qualification_awarded": "",
+  "education_level": "",
+  "graduation_date": "",
+  "institution": "",
+  "issuing_country": "",
+  "country_code": "",
+  "is_high_school_completed": "",
+  "high_school_has_grades": false,
+  "high_school_grades": {
+    "Mathematics": "",
+    "English": "",
+    "Physics": "",
+    "Informatics": "",
+    "Geography": "",
+    "GPA": ""
+  },
+  "final_exam_has_grades": false,
+  "final_exam_grades": {
+    "Mathematics": "",
+    "English": "",
+    "Physics": "",
+    "Informatics": "",
+    "total_score": "",
+    "maximum_scale": ""
+  }
+}
+
+RULES:
+Extract only explicitly stated information.
+Use "" if info cannot be determined.
+Use the latest or final grade when multiple grades are shown.
+Set each grade indicator to true only if at least one corresponding grade is explicitly shown.
+If a grade category is not present, set its indicator to false and return empty strings for all its values.
+Do not output personal information or person-linked identifiers.
+Return only valid JSON.
+
+DOCUMENT OCR TEXT:
+{doc_text}
