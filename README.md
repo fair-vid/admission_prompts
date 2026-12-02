@@ -98,7 +98,6 @@ This repository is released under the [Creative Commons Attribution (CC BY 4.0)]
 ---
 
 ## 📚 References
-- [FAIR-VID: A Multimodal Pre-processing Pipeline for Applicant Video Analysis](https://doi.org/10.3390/xxxxx)
+- [FAIR-VID: A Multimodal Pre-processing Pipeline for Applicant Video Analysis](https://doi.org/10.3390/app152413127)
 - Google Research: [Gemma 3 Developer Guide](https://blog.google/technology/developers/gemma-3/)
-- UNESCO ISCED Framework: [ISCED 2011](https://uis.unesco.org/sites/default/files/documents/isced-2011-en.pdf)
 
